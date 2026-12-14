@@ -255,7 +255,7 @@ function renderMenu(items) {
   items.forEach(item => {
     const iconClass = item.isVeg ? "veg-icon" : "nonveg-icon";
     const portionKeys = Object.keys(item.prices);
-    const activePortion = selectedPortions[item.id] || portionKeys;
+    const activePortion = selectedPortions[item.id] || portionKeys[0];
     const currentPrice = item.prices[activePortion];
     const priceDisplay = typeof currentPrice === "number" ? `₹${currentPrice}` : currentPrice;
     const isBestseller = item.name.includes("37 Spl.");
@@ -268,8 +268,8 @@ function renderMenu(items) {
           ${p} (₹${item.prices[p]})
         </button>
       `).join("") + `</div>`;
-     } else if (portionKeys !== "Regular") {
-      portionHTML = `<div class="category-tag">Portion: ${portionKeys}</div>`;
+     } else if (portionKeys[0] !== "Regular") {
+      portionHTML = `<div class="category-tag">Portion: ${portionKeys[0]}</div>`;
      }
 
     const card = document.createElement("div");
