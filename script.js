@@ -66,7 +66,7 @@ const menuItems = [
   { id: 53, name: "Corn Chaat", category: "Momos & Finger", isVeg: true, prices: { Regular: 200 } },
   { id: 54, name: "Peanut Masala", category: "Momos & Finger", isVeg: true, prices: { Regular: 180 } },
   { id: 55, name: "Veg Steam Momos (8 Pcs)", category: "Momos & Finger", isVeg: true, prices: { Regular: 120 } },
-  { id: 56, name: "Veg Fried Momos (8 Pcs)", category: "Momos & Finger", isVeg: true, prices: { Regular: 140 }, image: "fried-momos.png" },
+  { id: 56, name: "Veg Fried Momos (8 Pcs)", category: "Momos & Finger", isVeg: true, prices: { Regular: 140 }, image: "images/fried-momos.png" },
   { id: 57, name: "Paneer Steam Momos (8 Pcs)", category: "Momos & Finger", isVeg: true, prices: { Regular: 140 } },
   { id: 58, name: "Paneer Fried Momos (8 Pcs)", category: "Momos & Finger", isVeg: true, prices: { Regular: 160 } },
   { id: 59, name: "Chicken Steam Momos (8 Pcs)", category: "Momos & Finger", isVeg: false, prices: { Regular: 150 } },
@@ -121,7 +121,7 @@ const menuItems = [
   { id: 99, name: "Fish Curry (4 Pcs)", category: "Fish", isVeg: false, prices: { Regular: 390 } },
 
   // Non Veg Chinese
-  { id: 100, name: "Chicken 65", category: "Non Veg Chinese", isVeg: false, prices: { Regular: 360 }, image: "chicken-65.png" },
+  { id: 100, name: "Chicken 65", category: "Non Veg Chinese", isVeg: false, prices: { Regular: 360 }, image: "images/chicken-65.png" },
   { id: 101, name: "Chilli Chicken (Dry)", category: "Non Veg Chinese", isVeg: false, prices: { Regular: 350 } },
   { id: 102, name: "Chilli Chicken (Gravy)", category: "Non Veg Chinese", isVeg: false, prices: { Regular: 390 } },
   { id: 103, name: "Chicken Crispy KFC", category: "Non Veg Chinese", isVeg: false, prices: { Regular: 390 } },
@@ -138,7 +138,7 @@ const menuItems = [
 
   // Roll
   { id: 112, name: "Chowmein Roll", category: "Roll", isVeg: true, prices: { Regular: 80 } },
-  { id: 113, name: "Paneer Roll", category: "Roll", isVeg: true, prices: { Regular: 100 }, image: "paneer-roll.png" },
+  { id: 113, name: "Paneer Roll", category: "Roll", isVeg: true, prices: { Regular: 100 }, image: "images/paneer-roll.png" },
   { id: 114, name: "Double Egg Roll", category: "Roll", isVeg: false, prices: { Regular: 120 } },
   { id: 115, name: "Chicken Roll", category: "Roll", isVeg: false, prices: { Regular: 130 } },
   { id: 116, name: "Chaap Roll", category: "Roll", isVeg: true, prices: { Regular: 130 } },
@@ -150,7 +150,7 @@ const menuItems = [
   { id: 120, name: "Masala Roti", category: "Bread / Roti", isVeg: true, prices: { Regular: 25 } },
   { id: 121, name: "Butter Naan", category: "Bread / Roti", isVeg: true, prices: { Regular: 50 } },
   { id: 122, name: "Stuffed Naan", category: "Bread / Roti", isVeg: true, prices: { Regular: 60 } },
-  { id: 123, name: "Garlic Naan", category: "Bread / Roti", isVeg: true, prices: { Regular: 55 }, image: "garlic-naan.png" },
+  { id: 123, name: "Garlic Naan", category: "Bread / Roti", isVeg: true, prices: { Regular: 55 }, image: "images/garlic-naan.png" },
   { id: 124, name: "Paneer Naan", category: "Bread / Roti", isVeg: true, prices: { Regular: 60 } },
   { id: 125, name: "Lachha Paratha", category: "Bread / Roti", isVeg: true, prices: { Regular: 35 } },
   { id: 126, name: "Keema Naan", category: "Bread / Roti", isVeg: false, prices: { Regular: 100 } },
@@ -184,7 +184,7 @@ const menuItems = [
   // Veg Burgers/Sandwich
   { id: 147, name: "Aloo Tikki Burger", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 80 } },
   { id: 148, name: "Supreme Burger", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 100 } },
-  { id: 149, name: "Veg Sandwich", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 90 }, image: "veg-sandwich.png" },
+  { id: 149, name: "Veg Sandwich", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 90 }, image: "images/veg-sandwich.png" },
   { id: 150, name: "Veg Cheese Sandwich", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 100 } },
   { id: 151, name: "Veg Raseela Sandwich", category: "Veg Burgers/Sandwich", isVeg: true, prices: { Regular: 120 } },
 
