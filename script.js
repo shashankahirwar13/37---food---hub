@@ -84,17 +84,17 @@ const menuItems = [
   { id: 69, name: "Veg Pulao", category: "Biryani / Rice", isVeg: true, prices: { Regular: 150 } },
 
   // Non Veg Main Course
-  { id: 70, name: "Butter Chicken (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 270, Half: 370, Full: 590 } },
-  { id: 71, name: "Butter Chicken Boneless", category: "Non Veg Main Course", isVeg: false, prices: { Half: 390, Full: 600 } },
-  { id: 72, name: "Kadhai Chicken (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 280, Half: 370, Full: 570 } },
-  { id: 73, name: "Chicken Rara (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 430, Full: 630 } },
-  { id: 74, name: "Chicken Lababdar", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 270, Half: 360, Full: 590 } },
-  { id: 75, name: "Chicken Changezi", category: "Non Veg Main Course", isVeg: false, prices: { Half: 370, Full: 600 } },
-  { id: 76, name: "Chicken Handi", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 270, Half: 380, Full: 590 } },
-  { id: 77, name: "Chicken Curry", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 270, Half: 360, Full: 580 } },
-  { id: 78, name: "Chicken Kali Mirch", category: "Non Veg Main Course", isVeg: false, prices: { Half: 380, Full: 610 } },
-  { id: 79, name: "Chicken Masala", category: "Non Veg Main Course", isVeg: false, prices: { Half: 370, Full: 580 } },
-  { id: 80, name: "Tawa Chicken", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 280, Half: 370, Full: 590 } },
+  { id: 70, name: "Butter Chicken (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 410, Full: 630 } },
+  { id: 71, name: "Butter Chicken Boneless", category: "Non Veg Main Course", isVeg: false, prices: { Half: 430, Full: 640 } },
+  { id: 72, name: "Kadhai Chicken (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 430, Full: 630 } },
+  { id: 73, name: "Chicken Rara (37 Spl.)", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 330, Half: 450, Full: 650 } },
+  { id: 74, name: "Chicken Lababdar", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 410, Full: 630 } },
+  { id: 75, name: "Chicken Changezi", category: "Non Veg Main Course", isVeg: false, prices: { Half: 410, Full: 640 } },
+  { id: 76, name: "Chicken Handi", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 430, Full: 630 } },
+  { id: 77, name: "Chicken Curry", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 280, Half: 410, Full: 590 } },
+  { id: 78, name: "Chicken Kali Mirch", category: "Non Veg Main Course", isVeg: false, prices: { Half: 430, Full: 630 } },
+  { id: 79, name: "Chicken Masala", category: "Non Veg Main Course", isVeg: false, prices: { Half: 410, Full: 600 } },
+  { id: 80, name: "Tawa Chicken", category: "Non Veg Main Course", isVeg: false, prices: { Qtr: 290, Half: 430, Full: 610 } },
   { id: 81, name: "Chicken Tikka Masala", category: "Non Veg Main Course", isVeg: false, prices: { Half: 450 } },
   { id: 82, name: "Egg Curry (2 Pcs)", category: "Non Veg Main Course", isVeg: false, prices: { Regular: 180 } },
   { id: 83, name: "Egg Bhurji (4 Pcs)", category: "Non Veg Main Course", isVeg: false, prices: { Regular: 180 } },
@@ -207,7 +207,7 @@ let selectedPortions = {};
 
 function initCategories() {
   const categories = ["All", ...new Set(menuItems.map(item => item.category))];
-  const filterBar = document.getElementById("filter-bar");renderMenu(items)
+  const filterBar = document.getElementById("filter-bar");
   filterBar.innerHTML = "";
 
   categories.forEach(cat => {
@@ -433,8 +433,9 @@ function sendWhatsAppOrder() {
   }
 
   const encodedMessage = encodeURIComponent(message);
-  const whatsappURL = `https://wa.me/9927717489?text=${encodedMessage}`;
+  const whatsappURL = `https://wa.me/919927717489?text=${encodedMessage}`;
   window.open(whatsappURL, "_blank");
+
 }
 
 initCategories();
