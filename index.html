@@ -64,12 +64,12 @@
     <p><strong>📍 Address:</strong> 1717, Sector 37C, Gurugram, Haryana 122006<br>
     <em>(Narayana School Main Road / near KD Hospital &amp; ILD Towers)</em></p>
     <p><strong>🕒 Timings:</strong> 11:30 AM – 11:30 PM (All Days)</p>
-    <p><strong>💬 WhatsApp Orders:</strong> <a href="https://wa.me" target="_blank">+91 99277 17489</a></p>
+    <p><strong>💬 WhatsApp Orders:</strong> <a id="whatsapp-direct-link" target="_blank">+91 99277 17489</a></p>
     <p><strong>📞 Phone Call:</strong> <a href="tel:+919927717489">+91 99277 17489</a> / <a href="tel:+919818552749">+91 98185 52749</a></p>
 
     <div class="map-container">
       <iframe
-        src="https://google.com"
+        id="google-map-embed"
         width="100%"
         height="280"
         style="border:0;"
@@ -78,9 +78,29 @@
         referrerpolicy="no-referrer-when-downgrade">
       </iframe>
     </div>
-    <a href="https://goo.gl" target="_blank" class="btn-secondary">Open Directions in Google Maps</a>
+
+    <a id="directions-btn" target="_blank" class="btn-secondary">Open Directions in Google Maps</a>
   </div>
+
+  <script>
+    const mapDomain = "google.com";
+    const mapQuery = "37 Food Hub, 1717, Sector 37C, Gurugram, Haryana 122006";
+    document.getElementById("google-map-embed").src =
+      "https://" + mapDomain + "/maps?q=" + encodeURIComponent(mapQuery) + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+
+    const shortHost = "maps.app.goo.gl";
+    const pinCode = "WJ2Hc7BxNZtwu3Nc9";
+    document.getElementById("directions-btn").href =
+      "https://" + shortHost + "/" + pinCode;
+
+    const waHost = "wa.me";
+    const waNumber = "919927717489";
+    document.getElementById("whatsapp-direct-link").href =
+      "https://" + waHost + "/" + waNumber;
+
+  </script>
 </section>
+
 
   <!-- Footer -->
   <footer>
