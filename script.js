@@ -205,6 +205,70 @@ let cart = [];
 let selectedCategory = "All";
 let selectedPortions = {};
 
+const STORAGE_CART_KEY = "foodhub37_cart_v1";
+const STORAGE_CUSTOMER_KEY = "foodhub37_customer_v1";
+
+function loadSavedData() {
+  try {
+    const savedCart = JSON.parse(localStorage.getItem(STORAGE_CART_KEY));
+    if (Array.isArray(savedCart)) {
+      cart = savedCart;
+    }
+    const savedCustomer = JSON.parse(localStorage.getItem(STORAGE_CUSTOMER_KEY));
+    if (savedCustomer) {
+      if (savedCustomer.name) document.getElementById("cust-name").value = savedCustomer.name;
+      if (savedCustomer.address) document.getElementById("cust-address").value = savedCustomer.address;
+      if (savedCustomer.notes) document.getElementById("cust-notes").value = savedCustomer.notes;
+    }
+  } catch (e) {
+    console.warn("Could not load saved storage data", e);
+  }
+}
+
+function saveCartData() {
+  try {
+    localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart));
+  } catch (e) {}
+}
+
+function setupCustomerAutoSave() {
+  ["cust-name", "cust-address", "cust-notes"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", () => {
+        try {
+          const data = {
+            name: document.getElementById("cust-name").value,
+            address: document.getElementById("cust-address").value,
+            notes: document.getElementById("cust-notes").value
+          };
+          localStorage.setItem(STORAGE_CUSTOMER_KEY, JSON.stringify(data));
+        } catch (e) {}
+      });
+    }
+  });
+}
+
+function updateOpenStatus() {
+  const badge = document.querySelector(".hero .badge");
+  if (!badge) return;
+
+  const now = new Date();
+  const istString = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
+  const istDate = new Date(istString);
+  const currentMinutes = istDate.getHours() * 60 + istDate.getMinutes();
+
+  const openMinutes = 11 * 60 + 30;  // 11:30 AM
+  const closeMinutes = 23 * 60 + 30; // 11:30 PM
+  const isOpen = currentMinutes >= openMinutes && currentMinutes < closeMinutes;
+
+  const statusHTML = isOpen
+    ? `<span class="status-pill open">● Open Now</span>`
+    : `<span class="status-pill closed">● Closed • Opens 11:30 AM</span>`;
+
+  badge.innerHTML = `Open Daily • 11:30 AM – 11:30 PM ${statusHTML}`;
+}
+
 function initCategories() {
   const categories = ["All", ...new Set(menuItems.map(item => item.category))];
   const filterBar = document.getElementById("filter-bar");
@@ -261,6 +325,16 @@ function renderMenu(items) {
     const isBestseller = item.name.includes("37 Spl.");
     const badgeHTML = isBestseller ? `<span class="bestseller-badge">⭐ Bestseller</span>` : "";
 
+    const cartKey = `${item.id}-${activePortion}`;
+    const inCart = cart.find(entry => entry.cartKey === cartKey);
+    const actionHTML = inCart
+      ? `<div class="card-qty-controls">
+           <button onclick="changeQty('${cartKey}', -1)">−</button>
+           <span>${inCart.qty}</span>
+           <button onclick="changeQty('${cartKey}', 1)">+</button>
+         </div>`
+      : `<button class="add-btn" onclick="addToCart(${item.id}, '${activePortion}')">+ Add</button>`;
+
     let portionHTML = "";
     if (portionKeys.length > 1) {
       portionHTML = `<div class="portion-group">` + portionKeys.map(p => `
@@ -268,9 +342,9 @@ function renderMenu(items) {
           ${p} (₹${item.prices[p]})
         </button>
       `).join("") + `</div>`;
-     } else if (portionKeys[0] !== "Regular") {
+    } else if (portionKeys[0] !== "Regular") {
       portionHTML = `<div class="category-tag">Portion: ${portionKeys[0]}</div>`;
-     }
+    }
 
     const card = document.createElement("div");
     card.className = "menu-card";
@@ -285,7 +359,7 @@ function renderMenu(items) {
       </div>
       <div class="card-bottom">
         <span class="price">${priceDisplay}</span>
-        <button class="add-btn" onclick="addToCart(${item.id}, '${activePortion}')">+ Add</button>
+        ${actionHTML}
       </div>
     `;
     grid.appendChild(card);
@@ -305,6 +379,7 @@ function addToCart(id, portion) {
     cart.push({ cartKey, name: displayName, price, qty: 1 });
   }
   updateCartUI();
+  applyFilters();
 }
 
 function changeQty(cartKey, delta) {
@@ -316,9 +391,11 @@ function changeQty(cartKey, delta) {
     }
   }
   updateCartUI();
+  applyFilters();
 }
 
 function updateCartUI() {
+  saveCartData();
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   document.getElementById("cart-count").innerText = totalCount;
 
@@ -368,12 +445,10 @@ function updateCartUI() {
     cartContainer.appendChild(row);
   });
 
-  // Update Sticky Bottom Bar
   stickyBar.classList.remove("hidden");
   document.getElementById("sticky-count").innerText = totalCount;
   document.getElementById("sticky-subtotal").innerText = hasMRP ? `${subtotal} + MRP` : subtotal;
 
-  // Calculate Delivery Fee
   const isFreeDelivery = subtotal >= FREE_DELIVERY_MIN;
   const deliveryFee = isFreeDelivery ? 0 : DELIVERY_CHARGE;
   const grandTotal = subtotal + deliveryFee;
@@ -433,11 +508,17 @@ function sendWhatsAppOrder() {
   }
 
   const encodedMessage = encodeURIComponent(message);
-  const whatsappURL = `https://wa.me/919927717489?text=${encodedMessage}`;
+  const waHost = "wa.me";
+  const whatsappURL = "https://" + waHost + "/" + WHATSAPP_NUMBER + "?text=" + encodedMessage;
   window.open(whatsappURL, "_blank");
-
 }
 
+updateOpenStatus();
+setInterval(updateOpenStatus, 60000);
+loadSavedData();
+setupCustomerAutoSave();
 initCategories();
 applyFilters();
+updateCartUI();
+
 
