@@ -596,3 +596,14 @@ footer {
   background: #f59e0b;
   color: #111827;
 }
+
+/* Dish Photo inside Menu Card */
+.menu-card-img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  display: block;
+}
